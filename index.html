@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Logo Maker – Instant Brand Logos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="AI-powered logo maker landing page – generate modern logo ideas in seconds for startups, creators and agencies."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0d1020;
+      --card: #111827;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.2);
+      --accent-2: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 40px rgba(34, 197, 94, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.18), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1120px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.85));
+      border-radius: 26px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-soft);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top center, rgba(59, 130, 246, 0.35), transparent 60%),
+        radial-gradient(circle at bottom center, rgba(16, 185, 129, 0.25), transparent 65%);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .shell-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .shell-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    header {
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 118, 110, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      color: #a5f3fc;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(26px, 3.1vw, 34px);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    h1 span {
+      background: linear-gradient(to right, #22c55e, #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Generator Card */
+    .generator-card {
+      margin-top: 22px;
+      background: radial-gradient(circle at top, rgba(15, 118, 110, 0.35), transparent 70%),
+        var(--card);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .generator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .generator-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .generator-header span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
+    }
+
+    .badge-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+      background: #020617;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-full);
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease,
+        opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px rgba(22, 163, 74, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-radius: var(--radius-full);
+    }
+
+    .btn-ghost span {
+      font-size: 12px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+    }
+
+    .hint {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Right side: results & features */
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .results-card {
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.2), transparent 65%),
+        var(--bg-soft);
+      border-radius: 20px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .results-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .result-count {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .logos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .logo-pill {
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      background: linear-gradient(145deg, #020617, #020617);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.5), transparent 60%);
+      pointer-events: none;
+    }
+
+    .logo-main {
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .logo-tagline {
+      font-size: 11px;
+      color: var(--muted);
+      z-index: 1;
+    }
+
+    .logo-chip {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 1;
+      font-size: 9px;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      letter-spacing: 0.06em;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .features {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .feature {
+      background: rgba(15, 23, 42, 0.86);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feature-title {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .feature-body {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #e5e7eb;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="shell-inner">
+      <!-- LEFT: Intro + Form -->
+      <section>
+        <header>
+          <div class="tag">
+            <span class="tag-dot"></span>
+            AI-Powered Logo Studio
+          </div>
+          <h1>
+            Create <span>brand-ready logos</span> for your clients in seconds.
+          </h1>
+          <p class="subtitle">
+            AI Logo Maker turns a simple brand name and niche into multiple logo
+            concepts – perfect for agencies, freelancers and indie founders who
+            need fast, modern designs.
+          </p>
+          <div class="stats">
+            <div class="stat-pill">
+              <strong>3x faster</strong> delivery for logo clients
+            </div>
+            <div class="stat-pill">
+              <strong>No signup</strong> – instant web app
+            </div>
+            <div class="stat-pill">
+              <strong>White-label</strong> ready UI
+            </div>
+          </div>
+        </header>
+
+        <section class="generator-card">
+          <div class="generator-header">
+            <div>
+              <h2>Try the AI Logo Generator</h2>
+              <span>Enter a brand and niche to preview logo ideas.</span>
+            </div>
+            <div class="badge-live">
+              <span class="badge-live-dot"></span> Live Demo
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="brand">Brand Name</label>
+              <input
+                id="brand"
+                type="text"
+                placeholder="e.g. NovaCraft, UrbanFit, StellarPay"
+              />
+            </div>
+            <div class="field-group">
+              <label for="niche">Industry / Niche</label>
+              <input
+                id="niche"
+                type="text"
+                placeholder="e.g. fitness app, fintech, clothing brand"
+              />
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="generateBtn" class="btn-primary" type="button">
+              ⚡ Generate Logo Ideas
+            </button>
+            <button id="randomBtn" class="btn-ghost" type="button">
+              <span>Surprise me</span>
+            </button>
+          </div>
+
+          <p class="hint">
+            This is a front-end demo – perfect as a starter SaaS or micro-product for designers.
+          </p>
+        </section>
+      </section>
+
+      <!-- RIGHT: Generated logos + features -->
+      <section class="right">
+        <div class="results-card">
+          <div class="results-header">
+            <div>
+              <h3>Generated Logo Concepts</h3>
+              <div class="result-count" id="resultCount">
+                3 suggestions based on: <strong>NovaCraft • design studio</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="logos-grid" id="logosGrid">
+            <!-- Filled by JavaScript -->
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-title">Client-ready interface</div>
+            <div class="feature-body">
+              Clean, responsive layout that works perfectly on desktop and mobile – no extra setup required.
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-title">AI text logic included</div>
+            <div class="feature-body">
+              Simple JavaScript generator creates unique logo name ideas you can easily plug into a real API later.
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-title">Sell as a micro-SaaS</div>
+            <div class="feature-body">
+              Position this as a branded logo helper for agencies, creators, and social media managers.
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-title">Pure HTML + CSS + JS</div>
+            <div class="feature-body">
+              No build tools, no backend – deployable in seconds on Vercel, Netlify, or any static host.
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <span>AI Logo Maker • Front-end demo only.</span>
+          <span>Hand-crafted in 2025.</span>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const brandInput = document.getElementById("brand");
+    const nicheInput = document.getElementById("niche");
+    const generateBtn = document.getElementById("generateBtn");
+    const randomBtn = document.getElementById("randomBtn");
+    const logosGrid = document.getElementById("logosGrid");
+    const resultCount = document.getElementById("resultCount");
+
+    const randomBrands = [
+      "NovaCraft",
+      "PixelForge",
+      "LumaWave",
+      "AeroFlow",
+      "UrbanNest",
+      "GlowGrid",
+      "DripCraft",
+      "VibeStudio"
+    ];
+
+    const randomNiches = [
+      "clothing brand",
+      "fitness app",
+      "fintech startup",
+      "coffee shop",
+      "YouTube channel",
+      "creative agency",
+      "gaming brand"
+    ];
+
+    const styles = ["Mono", "Glyph", "Mark", "Emblem", "Icon", "Wordmark"];
+    const moods = ["Bold", "Minimal", "Playful", "Premium", "Futuristic", "Friendly"];
+
+    function titleCase(str) {
+      return str
+        .split(" ")
+        .filter(Boolean)
+        .map((w) => w[0]?.toUpperCase() + w.slice(1).toLowerCase())
+        .join(" ");
+    }
+
+    function generateLogos() {
+      let brand = brandInput.value.trim();
+      let niche = nicheInput.value.trim();
+
+      if (!brand) {
+        brand = randomBrands[Math.floor(Math.random() * randomBrands.length)];
+      }
+      if (!niche) {
+        niche = randomNiches[Math.floor(Math.random() * randomNiches.length)];
+      }
+
+      const base = titleCase(brand);
+      const ideas = [];
+
+      for (let i = 0; i < 3; i++) {
+        const style = styles[(i + Math.floor(Math.random() * styles.length)) % styles.length];
+        const mood = moods[(i + Math.floor(Math.random() * moods.length)) % moods.length];
+
+        let suffix;
+        if (i === 0) suffix = " Studio";
+        else if (i === 1) suffix = " Labs";
+        else suffix = " Collective";
+
+        ideas.push({
+          title: base + suffix,
+          chip: style + " • " + mood,
+          tagline: `Logo concept for your ${niche}.`
+        });
+      }
+
+      logosGrid.innerHTML = ideas
+        .map(
+          (idea) => `
+        <div class="logo-pill">
+          <div class="logo-chip">${idea.chip}</div>
+          <div class="logo-main">${idea.title}</div>
+          <div class="logo-tagline">${idea.tagline}</div>
+        </div>
+      `
+        )
+        .join("");
+
+      resultCount.innerHTML = `3 suggestions based on:
+        <strong>${base} • ${niche}</strong>`;
+    }
+
+    generateBtn.addEventListener("click", generateLogos);
+    randomBtn.addEventListener("click", () => {
+      brandInput.value =
+        randomBrands[Math.floor(Math.random() * randomBrands.length)];
+      nicheInput.value =
+        randomNiches[Math.floor(Math.random() * randomNiches.length)];
+      generateLogos();
+    });
+
+    // initial preview
+    brandInput.value = "NovaCraft";
+    nicheInput.value = "design studio";
+    generateLogos();
+  </script>
+</body>
+  </html>
